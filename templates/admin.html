@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Admin</title>
+  <style>
+    :root {
+      --bg: #05060f;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #c7cbe0;
+      --accent: linear-gradient(120deg, #7af5ff, #9c7bff, #ff7bd2);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(110, 231, 249, 0.05), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(192, 132, 252, 0.08), transparent 36%),
+        var(--bg);
+      color: var(--text);
+    }
+    h1 {
+      margin: 0 0 18px 0;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .message {
+      white-space: pre-wrap;
+      line-height: 1.5;
+      color: #e8ecff;
+    }
+    .empty {
+      color: var(--muted);
+      margin-top: 20px;
+    }
+    a { color: inherit; }
+    .accent {
+      background: var(--accent);
+      -webkit-background-clip: text;
+      color: transparent;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <h1>Feedback <span class="accent">Admin</span></h1>
+
+  {% if entries %}
+    <div class="grid">
+      {% for item in entries %}
+        <div class="card">
+          <div class="meta">
+            <span class="pill">Time: {{ item.timestamp }}</span>
+            <span class="pill">IP: {{ item.ip or "n/a" }}</span>
+            <span class="pill">Device: {{ item.device }}</span>
+            {% if item.language %}<span class="pill">Lang: {{ item.language }}</span>{% endif %}
+          </div>
+          <div class="message">{{ item.message }}</div>
+          {% if item.user_agent %}
+            <div class="pill" title="{{ item.user_agent }}">UA: {{ item.user_agent }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No feedback yet.</p>
+  {% endif %}
+</body>
+</html>

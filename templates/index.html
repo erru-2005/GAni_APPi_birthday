@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <title>Appi's Day | 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body data-music-url="{{ url_for('static', filename='media/Jashne Bahaaraa (Instrumental Flute) - Jodhaa Akbar 320 Kbps (mp3cut.net).mp3') }}">
+  <div class="living-gradient" aria-hidden="true"></div>
+  <div id="app" class="app-shell">
+    <!-- Intro overlay -->
+    <div class="intro-overlay" id="intro-overlay">
+      <div class="intro-glow"></div>
+    </div>
+
+    <!-- Entry Screen -->
+    <section class="screen active" id="entry-screen" data-screen>
+      <canvas id="particle-canvas" aria-hidden="true"></canvas>
+      <div class="screen-inner">
+        <div class="atom-field" aria-hidden="true">
+          <span class="atom-dot"></span>
+          <span class="atom-dot"></span>
+          <span class="atom-dot"></span>
+          <span class="atom-dot"></span>
+          <span class="atom-dot"></span>
+          <span class="atom-dot"></span>
+        </div>
+
+        <div class="entry-header">
+          <p class="eyebrow entry-eyebrow">21 Jan 2026 · Touch to begin</p>
+          <h1 class="entry-title">A periodic story of Appi</h1>
+          <p class="subtext entry-subtext">Elements in orbit. Heart at the center.</p>
+        </div>
+
+        <div class="element-grid" role="list">
+          <div class="element-card glass" role="listitem">
+            <div class="symbol">Ap</div>
+            <div class="name">Appi</div>
+            <div class="note">Origin of every glow</div>
+          </div>
+          <div class="element-card glass" role="listitem">
+            <div class="symbol">Sm</div>
+            <div class="name">Smile</div>
+            <div class="note">Constant, radiant energy</div>
+          </div>
+          <div class="element-card glass" role="listitem">
+            <div class="symbol">St</div>
+            <div class="name">Strength</div>
+            <div class="note">Quiet courage, unshaken</div>
+          </div>
+          <div class="element-card glass" role="listitem">
+            <div class="symbol">Br</div>
+            <div class="name">Brother</div>
+            <div class="note">Guardian orbiting close</div>
+          </div>
+        </div>
+
+        <button class="primary-btn entry-cta" id="begin-btn">Begin</button>
+        <p class="hint entry-hint">Cinematic · Swipe to flow</p>
+      </div>
+    </section>
+
+    <!-- Birthday Reveal -->
+    <section class="screen" id="reveal-screen" data-screen>
+      <div class="screen-inner">
+        <div class="fade-overlay" id="fade-overlay"></div>
+        <p class="eyebrow">Impact moment</p>
+        <h2 class="reveal-title">Happy Birthday Appi 🎂✨</h2>
+        <p class="subtext">This day is made only for you…</p>
+        <button class="primary-btn" id="to-letter">Continue</button>
+      </div>
+    </section>
+
+    <!-- Letter Screen -->
+    <section class="screen" id="letter-screen" data-screen>
+      <div class="floating-hearts" aria-hidden="true"></div>
+      <div class="screen-inner">
+        <p class="eyebrow">A letter from Gani</p>
+        <div class="letter glass" id="letter-box">
+          <p id="letter-text"></p>
+          <p class="signature" id="signature">— Gani ❤️</p>
+        </div>
+        <button class="primary-btn wide" id="to-memories">See memories</button>
+      </div>
+    </section>
+
+    <!-- Memories Slider -->
+    <section class="screen" id="memories-screen" data-screen>
+      <div class="silhouette-layer" id="silhouette-layer" aria-hidden="true"></div>
+      <div class="screen-inner">
+        <p class="eyebrow">Private memories</p>
+        <h2 class="section-title">Swipe through the magic</h2>
+        <div class="memory-slider glass" id="memory-slider">
+          <div class="memory-track" id="memory-track"></div>
+        </div>
+        <div class="slider-dots" id="slider-dots"></div>
+        <button class="primary-btn wide" id="to-celebration">Celebrate</button>
+      </div>
+    </section>
+
+    <!-- Celebration Screen -->
+    <section class="screen" id="celebration-screen" data-screen>
+      <canvas id="fireworks-canvas" aria-hidden="true"></canvas>
+      <div class="screen-inner">
+        <p class="eyebrow">Now & always</p>
+        <h2>Happy Birthday Appi 💕</h2>
+        <p class="subtext">21st January — Always Special</p>
+        <div class="feedback-card glass">
+          <p class="feedback-title">Leave a note</p>
+          <form id="feedback-form" class="feedback-form">
+            <textarea id="feedback-message" name="message" placeholder="Something you want to share..." maxlength="1200" required></textarea>
+            <button type="submit" class="primary-btn">Send feedback</button>
+            <p class="hint feedback-hint" id="feedback-status"></p>
+          </form>
+        </div>
+        <button class="primary-btn wide" id="replay-btn">Replay Everything</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+
